@@ -315,6 +315,7 @@ export function initLldCanvas(): void {
   const board = root.querySelector<HTMLElement>("[data-lld-board]");
   const zoomLabel = root.querySelector<HTMLElement>("[data-lld-zoom]");
   if (!viewport || !board || !zoomLabel) return;
+  const canvasBoard: HTMLElement = board;
   root.dataset.ready = "1";
 
   const MIN = 0.2;
@@ -329,11 +330,11 @@ export function initLldCanvas(): void {
   let drag: Drag | null = null;
   let frame = 0;
 
-  const nodes = Array.from(board.querySelectorAll<HTMLElement>("[data-node]"));
+  const nodes = Array.from(canvasBoard.querySelectorAll<HTMLElement>("[data-node]"));
 
   /* --- view --- */
   const draw = () => {
-    board.style.transform = `translate(${x}px, ${y}px) scale(${zoom})`;
+    canvasBoard.style.transform = `translate(${x}px, ${y}px) scale(${zoom})`;
     zoomLabel.textContent = `${Math.round(zoom * 100)}%`;
     const g = 24 * zoom;
     viewport.style.backgroundSize = `${g}px ${g}px`;
@@ -440,12 +441,12 @@ export function initLldCanvas(): void {
   };
 
   const refEl = (ref: string) =>
-    board.querySelector<HTMLElement>(`[data-ref="${ref}"]`);
+    canvasBoard.querySelector<HTMLElement>(`[data-ref="${ref}"]`);
 
   function updateEdges(): void {
-    const origin = board.getBoundingClientRect();
+    const origin = canvasBoard.getBoundingClientRect();
     edges.forEach((edge, i) => {
-      const path = board.querySelector<SVGPathElement>(`[data-edge="${i}"]`);
+      const path = canvasBoard.querySelector<SVGPathElement>(`[data-edge="${i}"]`);
       const aEl = refEl(edge.from);
       const bEl = refEl(edge.to);
       const aNodeEl = aEl?.closest<HTMLElement>("[data-node]");
@@ -527,7 +528,7 @@ export function initLldCanvas(): void {
           best = { len, mx: (pts[k].x + pts[k - 1].x) / 2, my: pts[k].y };
       }
       (edge.labels ?? []).forEach((_, j) => {
-        const label = board.querySelector<SVGTextElement>(
+        const label = canvasBoard.querySelector<SVGTextElement>(
           `[data-edge-label="${i}-${j}"]`,
         );
         if (!label || best.len < 0) return;

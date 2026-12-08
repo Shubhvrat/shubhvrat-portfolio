@@ -2,11 +2,13 @@
 import { projects } from './data/projects'
 import { initWarehouseSchemaCanvas, warehouseCaseStudyPage } from './warehouseCaseStudy'
 
-const app = document.querySelector<HTMLDivElement>('#app')
+const appElement = document.querySelector<HTMLDivElement>('#app')
 
-if (!app) {
+if (!appElement) {
   throw new Error('App element was not found')
 }
+
+const app: HTMLDivElement = appElement
 
 const arrow = '<span aria-hidden="true">↗</span>'
 
