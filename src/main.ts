@@ -165,7 +165,7 @@ function homePage(): string {
             <h1 class="mb-1 text-4xl font-bold tracking-tight text-teal-100">Hey, I’m Shubhvrat!</h1>
             <p class="max-w-2xl text-xl leading-relaxed text-gray-100">I design and build digital products, and everything that comes with it.</p>
             <div class="mt-6 flex flex-wrap justify-center gap-2">
-              <a class="rounded bg-blue-200 px-3 py-1 font-semibold text-blue-800 transition hover:bg-blue-300" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a class="rounded bg-blue-200 px-3 py-1 font-semibold text-blue-800 transition hover:bg-blue-300" href="https://www.linkedin.com/in/shubhvratkulkarni/" target="_blank" rel="noreferrer">LinkedIn</a>
               <a class="rounded bg-gray-300 px-3 py-1 font-semibold text-gray-800 transition hover:bg-gray-400" href="https://github.com/shubhvrat" target="_blank" rel="noreferrer">GitHub</a>
             </div>
           </div>
