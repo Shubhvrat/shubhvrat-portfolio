@@ -92,7 +92,7 @@ const header = `
       <nav class="flex gap-2" aria-label="Main navigation">
         <a class="rounded bg-gray-700 px-4 py-2 text-sm font-medium text-gray-100 transition hover:bg-gray-600" href="/">Home</a>
         <a class="rounded bg-gray-700 px-4 py-2 text-sm font-medium text-gray-100 transition hover:bg-gray-600" href="/case-study">Case studies</a>
-        <a class="rounded bg-gray-700 px-4 py-2 text-sm font-medium text-gray-100 transition hover:bg-gray-600" href="/#work">Work</a>
+        <a class="rounded bg-gray-700 px-4 py-2 text-sm font-medium text-gray-100 transition hover:bg-gray-600" href="/experience">Work</a>
       </nav>
     </div>
   </header>
@@ -163,8 +163,8 @@ function homePage(): string {
           <div class="mx-auto flex max-w-5xl flex-col items-center px-4 py-12 text-center">
             <div class="mb-4 grid size-32 place-items-center rounded-full bg-orange-200 text-4xl font-medium text-gray-700" aria-label="Shubhvrat profile image placeholder">S</div>
             <h1 class="mb-1 text-4xl font-bold tracking-tight text-teal-100">Hey, I’m Shubhvrat!</h1>
-            <p class="max-w-2xl text-xl leading-relaxed text-gray-100">I design and build digital products, and everything that comes with it.</p>
             <div class="mt-6 flex flex-wrap justify-center gap-2">
+              <a class="rounded bg-teal-300 px-3 py-1 font-semibold text-gray-900 transition hover:bg-teal-200" href="/experience">Work</a>
               <a class="rounded bg-blue-200 px-3 py-1 font-semibold text-blue-800 transition hover:bg-blue-300" href="https://www.linkedin.com/in/shubhvratkulkarni/" target="_blank" rel="noreferrer">LinkedIn</a>
               <a class="rounded bg-gray-300 px-3 py-1 font-semibold text-gray-800 transition hover:bg-gray-400" href="https://github.com/shubhvrat" target="_blank" rel="noreferrer">GitHub</a>
             </div>
@@ -174,7 +174,7 @@ function homePage(): string {
         <section class="bg-gray-900" id="work">
           <div class="mx-auto my-8 max-w-5xl px-4">
             <h2 class="text-4xl font-bold text-teal-300">Best Works</h2>
-            <p class="text-2xl text-gray-500">Product Design · Frontend Development</p>
+            <p class="text-2xl text-gray-500">Software Engineering · Full-Stack Development</p>
             <div class="my-4 mx-auto grid max-w-xl grid-cols-1 gap-4">${projects.map(projectCard).join('')}</div>
             <div class="mt-8 flex flex-col items-center justify-center py-4 text-center">
               <p class="mb-1 text-lg font-bold text-gray-400">See more of my work?</p>
@@ -186,8 +186,8 @@ function homePage(): string {
 
         <section class="bg-gray-900 px-4 py-10" id="about">
           <div class="mx-auto max-w-3xl">
-            <h2 class="text-4xl font-bold text-teal-300">About me</h2>
-            <p class="mt-4 leading-relaxed text-gray-300">I’m Shubhvrat, a product designer and developer who enjoys turning complicated ideas into useful, easy-to-use digital experiences. I work across product thinking, interface design, and frontend development.</p>
+            <h2 class="text-4xl font-bold text-teal-300">Professional Summary</h2>
+            <p class="mt-4 leading-relaxed text-gray-300">Software Engineer building and maintaining production web applications and REST APIs with TypeScript, JavaScript, React.js and Next.js. Experienced in debugging issues across application and API layers, role-based access control, manual testing and CI/CD. MCA graduate with a strong grounding in SQL, data structures and algorithms, SDLC and Agile, with a focus on ownership and structured problem-solving.</p>
           </div>
         </section>
 
@@ -223,6 +223,65 @@ function caseStudiesPage(): string {
         </section>
         <section class="mx-auto max-w-5xl px-4 pb-12">
           <div class="mx-auto grid max-w-xl grid-cols-1 gap-4">${projects.map(projectCard).join('')}</div>
+        </section>
+      </main>
+      ${footer}
+    </div>
+  `
+}
+
+function experiencePage(): string {
+  const experiences = [
+    {
+      role: 'Software Engineer',
+      company: 'Trackk',
+      dates: 'Nov 2025 – Present',
+      highlights: [
+        'Build and maintain production application features across frontend and backend layers using React.js, Next.js and TypeScript.',
+        'Investigate, debug and resolve production issues across application and API layers.',
+        'Design and develop REST APIs connecting frontend components with backend services.',
+        'Built an admin dashboard that reduced the operational burden on operations and marketing teams.',
+        'Implemented Role-Based Access Control (RBAC) to restrict access to protected admin features, storing user permissions and data in MongoDB.',
+        'Worked with AWS EC2 and S3, using S3 to store application assets.',
+        'Revamped the entire company website in Next.js, contributing to 2.4M impressions and an improved user experience.',
+        'Created reusable components and collaborated with cross-functional teams to deliver maintainable software.'
+      ]
+    },
+    {
+      role: 'Software Developer Intern',
+      company: 'Pavesoft Technologies LLP',
+      dates: 'Jan 2025 – Jun 2025',
+      highlights: [
+        'Developed responsive, reusable components with React.js, Next.js and TypeScript for international client projects.',
+        'Integrated application components with backend services using tRPC and Prisma.',
+        'Supported build and deployment workflows using Jenkins CI/CD pipelines and Docker.',
+        'Performed manual testing to validate functionality, identify defects and verify expected behaviour.'
+      ]
+    }
+  ]
+
+  return `
+    <div class="min-h-screen bg-gray-900 text-gray-100">
+      ${header}
+      <main>
+        <section class="mx-auto max-w-5xl px-4 py-12">
+          <h1 class="mb-8 text-4xl font-bold text-teal-300">Professional Experience</h1>
+          <div class="space-y-5">
+            ${experiences.map((experience) => `
+              <article class="rounded-md border border-gray-700 bg-gray-800 p-6 sm:p-8">
+                <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
+                  <div>
+                    <h2 class="text-2xl font-bold text-teal-100">${experience.role}</h2>
+                    <p class="mt-1 text-lg text-gray-300">${experience.company}</p>
+                  </div>
+                  <p class="text-sm font-medium text-gray-400">${experience.dates}</p>
+                </div>
+                <ul class="mt-6 space-y-3 text-sm leading-relaxed text-gray-300">
+                  ${experience.highlights.map((highlight) => `<li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-teal-300" aria-hidden="true"></span><span>${highlight}</span></li>`).join('')}
+                </ul>
+              </article>
+            `).join('')}
+          </div>
         </section>
       </main>
       ${footer}
@@ -294,6 +353,8 @@ function renderPage(): void {
     app.innerHTML = projectPage(projectMatch[1])
   } else if (path === '/case-study') {
     app.innerHTML = caseStudiesPage()
+  } else if (path === '/experience') {
+    app.innerHTML = experiencePage()
   } else {
     app.innerHTML = homePage()
   }
